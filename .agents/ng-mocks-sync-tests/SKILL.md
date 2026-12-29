@@ -63,10 +63,9 @@ Use this workflow only on the `tests` branch. It replaces `src/tests` and
 8. Fix only failures caused by the sync or the currently supported Angular
    version, then repeat the relevant checks until they pass.
 
-`test.sh` forwards arguments to `ng test`; it has no special `coverage`
-argument. CircleCI's `WITH_COVERAGE=1` environment variable selects the JUnit
-reporter in this repository; despite the historical name, it does not enable
-Karma code coverage.
+`test.sh` runs the full suite imported by `src/e2e.ts` in headless Chrome.
+CircleCI uses `npm run test:ci` for JUnit output. Keep specs compatible
+with Angular's zoneless TestBed.
 
 ## Confirmed compatibility cleanup catalog
 

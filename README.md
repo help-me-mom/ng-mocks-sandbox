@@ -12,7 +12,7 @@ for the library is on [ng-mocks.sudo.eu](https://ng-mocks.sudo.eu/).
 
 - `master` is the small public playground. It runs only `src/test.spec.ts`.
 - `tests` merges `master` and also contains copies of the upstream ng-mocks
-  `examples/` and `tests/` trees. `src/e2e.ts` imports all copied specs.
+  `examples/` tree. `src/e2e.ts` imports the default spec and all examples.
 - ng-mocks is consumed from npm at the exact version in `package.json`. It is
   not a submodule, workspace package, or runtime link to the ng-mocks repo.
 - When `tests` is refreshed, its copied sources come from the ng-mocks GitHub
@@ -21,6 +21,18 @@ for the library is on [ng-mocks.sudo.eu](https://ng-mocks.sudo.eu/).
 
 This arrangement keeps the public sandbox small while letting the `tests`
 branch exercise the same examples and specs against the published package.
+
+## Test environment
+
+The playground runs Jasmine 7 in the browser with Angular's zoneless
+TestBed. Jasmine loads as classic scripts before the spec imports.
+Angular compiles templates at runtime because some examples supply
+declarations and imports in the test setup. Use native promises and
+`async`/`await` for asynchronous tests. The Zone.js helpers `fakeAsync`
+and `waitForAsync` are unavailable in this setup.
+
+Angular 22 requires TypeScript 6.0.x. Keep optional dependencies
+enabled for the Angular build tools.
 
 ## Run locally
 
@@ -33,19 +45,13 @@ sh ./test.sh
 
 `compose.sh` installs the locked dependencies and Puppeteer's Chrome binary
 inside the `core` environment. Its named cache volume keeps that browser
-available to later test runs. `test.sh` starts Karma in single-run mode with
-the `ChromeCi` launcher.
+available to later test runs. `test.sh` builds the playground and runs
+the same Jasmine page once in headless Chrome.
 
 `install-browser.sh`, used by both `compose.sh` and CircleCI, derives the
 headless-shell revision and expected executable path from the pinned
 Puppeteer package. It downloads the matching official Chrome for Testing
 archive only when the executable is missing and verifies it before tests.
-
-Extra Angular test arguments are forwarded by the wrapper:
-
-```sh
-sh ./test.sh --browsers=ChromeCi
-```
 
 Formatting and type checks use the same environment as the repository hook:
 
@@ -60,19 +66,19 @@ docker compose run --rm core npm run ts:check
 or
 [open in StackBlitz](https://stackblitz.com/github/help-me-mom/ng-mocks-sandbox?file=src/test.spec.ts).
 
-Both services run `npm start`, which starts the Angular Karma builder in watch
-mode. They do not launch Chrome themselves: the preview browser connects to
-the exposed Karma page and displays the Jasmine runner.
+Both services run `ng serve` through `npm start`. The preview shows the
+Jasmine results and reruns the specs on file changes. Full page reloads
+give each run a fresh TestBed and Jasmine environment.
 
 - CodeSandbox uses `.devcontainer/devcontainer.json` and
-  `.codesandbox/tasks.json`. `CSB=true` exposes Karma on port 4200.
-- StackBlitz uses `.stackblitzrc`. `SB=true` exposes Karma on port 80.
-- Both disable Husky and Puppeteer's browser download because the preview
-  browser supplies the test client.
-
-Without `CSB` or `SB`, `karma.conf.js` selects the local headless-Chrome path.
+  `.codesandbox/tasks.json` on port 4200.
+- StackBlitz uses `.stackblitzrc` on port 80.
+- Both use the preview browser and skip the Puppeteer download.
 
 ## Continuous integration
 
 CircleCI installs the lockfile, checks formatting and TypeScript, validates
-commit messages, and runs the Chrome suite. GitHub Actions runs CodeQL.
+commit messages, and runs the Chrome suite. `npm run test:ci` exports
+JUnit results to `test-reports/specs-junit.xml`. Node reports each Jasmine
+result as a subtest. For browser timings use Jasmine's Performance view.
+GitHub Actions runs CodeQL.
