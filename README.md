@@ -24,8 +24,9 @@ branch exercise the same examples and specs against the published package.
 
 ## Test environment
 
-The playground runs Jasmine 7 in the browser with Angular's zoneless
-TestBed. Jasmine loads as classic scripts before the spec imports.
+The playground uses Jasmine 6.3 and Angular's zoneless TestBed. The
+browser preview and headless tests load Jasmine as a classic script
+before running the same Angular entry point.
 Angular compiles templates at runtime because some examples supply
 declarations and imports in the test setup. Use native promises and
 `async`/`await` for asynchronous tests. The Zone.js helpers `fakeAsync`
@@ -45,8 +46,15 @@ sh ./test.sh
 
 `compose.sh` installs the locked dependencies and Puppeteer's Chrome binary
 inside the `core` environment. Its named cache volume keeps that browser
-available to later test runs. `test.sh` builds the playground and runs
-the same Jasmine page once in headless Chrome.
+available to later test runs. `test.sh` builds the playground with
+`ng build` and runs the generated polyfills and main bundle once in
+headless Chrome with Karma.
+
+Angular CLI 22.3 selects Jasmine 6.3 for Karma projects. Its Karma
+builder loads Jasmine as an ES module, which Jasmine does not support.
+Running Karma directly keeps Jasmine in its standard script format.
+The npm override makes `karma-jasmine` use the same Jasmine version
+as the preview instead of its bundled 4.x dependency.
 
 `install-browser.sh`, used by both `compose.sh` and CircleCI, derives the
 headless-shell revision and expected executable path from the pinned
@@ -81,6 +89,5 @@ Angular accepts by default. Plain `npm start` keeps the local defaults.
 
 CircleCI installs the lockfile, checks formatting and TypeScript, validates
 commit messages, and runs the Chrome suite. `npm run test:ci` exports
-JUnit results to `test-reports/specs-junit.xml`. Node reports each Jasmine
-result as a subtest. For browser timings use Jasmine's Performance view.
-GitHub Actions runs CodeQL.
+one JUnit result per spec to `test-reports/specs-junit.xml`. GitHub
+Actions runs CodeQL.

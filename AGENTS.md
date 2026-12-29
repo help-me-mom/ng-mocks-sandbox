@@ -16,8 +16,8 @@ package. Do not treat it as the ng-mocks library source tree.
   On `tests`, copied sources must come from the matching upstream `v<version>`
   tag.
 
-Read `README.md`, `package.json`, `angular.json`, `compose.yml`, and the
-remote-environment files before changing runtime behavior.
+Read `README.md`, `package.json`, `angular.json`, `karma.conf.js`, `compose.yml`,
+and the remote-environment files before changing runtime behavior.
 
 ## Commands and validation
 
@@ -56,9 +56,9 @@ the commit message with commitlint.
 
 ## Browser tests
 
-- Local and CI builds use `test.mjs` to run the Jasmine page in Puppeteer.
-  CircleCI calls `npm run test:ci` to collect JUnit results.
-- CodeSandbox and StackBlitz both serve the same page in the preview
+- Local and CI tests run Karma on the Angular build output in Puppeteer's
+  Chrome. CircleCI calls `npm run test:ci` to collect JUnit results.
+- CodeSandbox and StackBlitz serve the Angular application in the preview
   browser with live reload. Keep ports 4200 and 80 respectively.
 - Load Jasmine's browser scripts in order before importing specs. Angular
   uses zoneless TestBed with JIT compilation. Use native async tests.
@@ -73,6 +73,9 @@ the commit message with commitlint.
 - Verify the selected ng-mocks release explicitly supports that Angular
   major, and pin the published release rather than a repository checkout.
 - Keep the npm dependency and engine versions aligned.
+- Check Angular CLI's Jasmine and type versions when upgrading. Keep the
+  `karma-jasmine` override so the adapter uses the preview's Jasmine version.
+  Confirm with `npm ls jasmine-core karma-jasmine` in the core service.
 - Use Jasmine's public browser APIs and check both preview and CI results.
 - Regenerate `package-lock.json` through `core`; do not hand-edit it.
 - Run Angular migrations when a major upgrade defines required workspace
