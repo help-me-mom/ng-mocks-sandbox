@@ -19,12 +19,12 @@
     "ng": "ng",
     "start": "ng serve",
     "serve": "ng serve",
-    "test": "ng build && node --test test.mjs",
+    "test": "ng build && karma start --single-run",
     "hooks:install": "husky",
     "prettier:repo": "prettier --log-level warn -u -w .",
     "prettier:check": "prettier -u -c .",
     "ts:check": "tsc --noEmit",
-    "test:ci": "ng build && mkdir -p test-reports && node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=test-reports/specs-junit.xml test.mjs"
+    "test:ci": "npm test -- --reporters dots,junit"
   },
   "dependencies": {
     "@angular/animations": "22.3.4",
@@ -36,7 +36,7 @@
     "@angular/platform-browser-dynamic": "22.3.4",
     "@angular/router": "22.3.4",
     "core-js": "3.52.0",
-    "jasmine-core": "7.1.0",
+    "jasmine-core": "6.3.0",
     "ng-mocks": "14.19.0",
     "rxjs": "7.8.2",
     "tslib": "2.9.1"
@@ -47,9 +47,13 @@
     "@angular/compiler-cli": "22.3.4",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
-    "@types/jasmine": "7.0.0",
+    "@types/jasmine": "6.0.0",
     "@types/node": "26.6.12",
     "husky": "9.1.7",
+    "karma": "6.4.4",
+    "karma-chrome-launcher": "3.2.0",
+    "karma-jasmine": "5.1.0",
+    "karma-junit-reporter": "2.0.1",
     "npm": "12.2.3",
     "prettier": "3.10.3",
     "puppeteer": "26.3.0",
@@ -58,6 +62,11 @@
   },
   "engines": {
     "npm": "12.2.3"
+  },
+  "overrides": {
+    "karma-jasmine": {
+      "jasmine-core": "$jasmine-core"
+    }
   },
   "commitlint": {
     "extends": [
