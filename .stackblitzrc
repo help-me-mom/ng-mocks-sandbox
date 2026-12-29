@@ -1,8 +1,7 @@
 {
   "installDependencies": true,
-  "startCommand": "npm start",
+  "startCommand": "npm start -- --host 0.0.0.0 --port 80",
   "env": {
-    "SB": "true",
     "HUSKY": "0",
     "PUPPETEER_SKIP_DOWNLOAD": "true"
   }

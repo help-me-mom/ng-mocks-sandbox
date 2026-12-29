@@ -16,7 +16,7 @@ package. Do not treat it as the ng-mocks library source tree.
   On `tests`, copied sources must come from the matching upstream `v<version>`
   tag.
 
-Read `README.md`, `package.json`, `karma.conf.js`, `compose.yml`, and the
+Read `README.md`, `package.json`, `angular.json`, `compose.yml`, and the
 remote-environment files before changing runtime behavior.
 
 ## Commands and validation
@@ -37,14 +37,10 @@ sh ./compose.sh
 sh ./test.sh
 ```
 
-`compose.sh` and CircleCI let Puppeteer's npm lifecycle download the pinned
-Chrome Headless Shell, then repair any ZIP left in Puppeteer's cache with the
-same extraction pattern used by upstream ng-mocks; keep those paths in sync.
-`PUPPETEER_SKIP_CHROME_DOWNLOAD` intentionally skips full Chrome while allowing
-the headless shell. Puppeteer's installer does not await archive extraction
-reliably on current Node versions, so keep the cache repair and executable
-check. Puppeteer 25 made `executablePath()` asynchronous; await its result
-before using it.
+`compose.sh` and CircleCI both call `install-browser.sh`. Keep them in sync.
+The installer reads Puppeteer's headless executable path and checks that
+the browser is ready before the test run. Keep optional dependencies enabled
+for the Angular build toolchain.
 
 Before committing, run at least:
 
@@ -58,16 +54,14 @@ The pre-commit hook runs Prettier in write mode and TypeScript through the
 same service. Inspect its changes before committing. CircleCI also validates
 the commit message with commitlint.
 
-## Local and remote Karma modes
+## Browser tests
 
-- Local (neither `CSB` nor `SB`): Puppeteer provides Chrome, Karma uses
-  `ChromeCi`, and the suite runs once.
-- CodeSandbox (`CSB=true`): Karma listens on `0.0.0.0:4200`, watches, and waits
-  for the preview browser instead of launching one.
-- StackBlitz (`SB=true`): the same browser-client model uses port 80.
-
-Preserve this split when editing `karma.conf.js`, `.codesandbox/tasks.json`,
-`.devcontainer/devcontainer.json`, or `.stackblitzrc`.
+- Local and CI builds use `test.mjs` to run the Jasmine page in Puppeteer.
+  CircleCI calls `npm run test:ci` to collect JUnit results.
+- CodeSandbox and StackBlitz both serve the same page in the preview
+  browser with live reload. Keep ports 4200 and 80 respectively.
+- Load Jasmine's browser scripts in order before importing specs. Angular
+  uses zoneless TestBed with JIT compilation. Use native async tests.
 
 ## Dependency upgrades
 
@@ -78,21 +72,11 @@ Preserve this split when editing `karma.conf.js`, `.codesandbox/tasks.json`,
   major upgrade.
 - Verify the selected ng-mocks release explicitly supports that Angular
   major, and pin the published release rather than a repository checkout.
-- Preserve the `karma-jasmine` override that resolves its bundled
-  `jasmine-core` dependency to the project's pinned version. Without it,
-  `karma-jasmine` injects Jasmine 4.6.1, which crashes in StackBlitz on Safari
-  when a stack trace contains fewer frames than Jasmine expects. After a
-  Jasmine or Karma upgrade, confirm `npm ls jasmine-core karma-jasmine`
-  reports one deduplicated Jasmine version.
-- Jasmine 6 deliberately reports compatibility deprecations for
-  `karma-jasmine` and Zone.js. `src/jasmine-deprecations.js` filters only the
-  two known framework messages before `zone.js/testing` loads and passes every
-  other deprecation through. Keep the message matches exact so changed or new
-  upstream warnings become visible and can be reviewed.
+- Pin npm via `packageManager` and check a clean install with that CLI.
+- Use Jasmine's public browser APIs and check both preview and CI results.
 - Regenerate `package-lock.json` through `core`; do not hand-edit it.
 - Run Angular migrations when a major upgrade defines required workspace
-  migrations. Treat optional build-runner migrations separately because this
-  repo intentionally supports browser-hosted Karma.
+  migrations. Verify that both preview environments still reload after edits.
 
 ## Syncing the `tests` branch
 

@@ -130,12 +130,9 @@ and leave the library's `tests/` tree upstream.
    restore the known-good order after confirming the cause. Then repeat the
    relevant checks once.
 
-`test.sh` forwards arguments to `ng test`; it has no special `coverage`
-argument. On `tests`, `src/e2e.ts` imports the default spec and
-all examples, so `--include` may still execute every imported spec.
-CircleCI's `WITH_COVERAGE=1` environment variable selects the JUnit
-reporter in this repository; despite the historical name, it does not enable
-Karma code coverage.
+`test.sh` runs the full suite imported by `src/e2e.ts` in headless Chrome.
+CircleCI uses `npm run test:ci` for JUnit output. Keep specs compatible
+with Angular's zoneless TestBed.
 
 ## Confirmed compatibility cleanup catalog
 
