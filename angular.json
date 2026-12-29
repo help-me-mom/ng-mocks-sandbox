@@ -49,15 +49,24 @@
           "options": {
             "buildTarget": "ng-mocks-sandbox:build",
             "hmr": false,
-            "prebundle": false,
-            "allowedHosts": [
-              ".local.webcontainer.io",
-              ".local-corp.webcontainer.io",
-              ".local-credentialless.webcontainer.io",
-              ".stackblitz.io",
-              ".csb.app",
-              ".csb.dev"
-            ]
+            "prebundle": false
+          },
+          "configurations": {
+            "stackblitz": {
+              "host": "0.0.0.0",
+              "port": 80,
+              "allowedHosts": [
+                ".local.webcontainer.io",
+                ".local-corp.webcontainer.io",
+                ".local-credentialless.webcontainer.io",
+                ".stackblitz.io"
+              ]
+            },
+            "codesandbox": {
+              "host": "0.0.0.0",
+              "port": 4200,
+              "allowedHosts": [".csb.app", ".csb.dev"]
+            }
           }
         }
       }
