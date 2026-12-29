@@ -17,13 +17,14 @@
   "scripts": {
     "npm": "npm",
     "ng": "ng",
-    "start": "ng test --watch",
+    "start": "ng serve",
     "serve": "ng serve",
-    "test": "ng test --watch=false",
+    "test": "ng build && karma start --single-run",
     "hooks:install": "husky",
     "prettier:repo": "prettier --log-level warn -u -w .",
     "prettier:check": "prettier -u -c .",
-    "ts:check": "tsc --noEmit"
+    "ts:check": "tsc --noEmit",
+    "test:ci": "npm test -- --reporters dots,junit"
   },
   "dependencies": {
     "@angular/animations": "22.3.4",
@@ -34,13 +35,11 @@
     "@angular/platform-browser": "22.3.4",
     "@angular/platform-browser-dynamic": "22.3.4",
     "@angular/router": "22.3.4",
-    "@types/jasmine": "7.0.0",
     "core-js": "3.52.0",
     "jasmine-core": "6.3.0",
     "ng-mocks": "14.19.0",
     "rxjs": "7.8.2",
-    "tslib": "2.9.1",
-    "zone.js": "0.16.4"
+    "tslib": "2.9.1"
   },
   "devDependencies": {
     "@angular/build": "22.3.2",
@@ -48,24 +47,21 @@
     "@angular/compiler-cli": "22.3.4",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
-    "@types/jasmine": "7.0.0",
+    "@types/jasmine": "6.0.0",
     "@types/node": "26.6.12",
     "husky": "9.1.7",
-    "istanbul-lib-instrument": "6.0.3",
     "karma": "6.4.4",
     "karma-chrome-launcher": "3.2.0",
-    "karma-ie-launcher": "1.0.0",
     "karma-jasmine": "5.1.0",
-    "karma-jasmine-html-reporter": "2.3.0",
     "karma-junit-reporter": "2.0.1",
-    "npm": "11.21.3",
+    "npm": "12.2.3",
     "prettier": "3.10.3",
     "puppeteer": "26.3.0",
     "ts-node": "10.9.2",
     "typescript": "6.0.3"
   },
   "engines": {
-    "npm": "11.21.3"
+    "npm": "12.2.3"
   },
   "overrides": {
     "karma-jasmine": {
