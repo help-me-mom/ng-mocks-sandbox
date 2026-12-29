@@ -9,7 +9,7 @@
   "tasks": {
     "start": {
       "name": "start",
-      "command": "npm run start -- --host 0.0.0.0 --port 4200",
+      "command": "npm start -- --configuration codesandbox",
       "runAtStart": true,
       "preview": {
         "port": 4200
