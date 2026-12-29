@@ -17,32 +17,43 @@
               "base": "dist/ng-mocks-sandbox"
             },
             "index": "index.html",
-            "polyfills": [
-              "zone.js",
-              "zone.js/testing",
-              "jasmine-core/lib/jasmine-core/jasmine.js",
-              "jasmine-core/lib/jasmine-core/jasmine-html.js",
-              "jasmine-core/lib/jasmine-core/boot0.js",
-              "jasmine-core/lib/jasmine-core/boot1.js"
-            ],
+            "polyfills": ["core-js/proposals/reflect-metadata"],
             "tsConfig": "tsconfig.json",
             "styles": ["./node_modules/jasmine-core/lib/jasmine-core/jasmine.css"],
-            "browser": "src/main.ts"
+            "browser": "src/main.ts",
+            "scripts": [
+              {
+                "input": "node_modules/jasmine-core/lib/jasmine-core/jasmine.js",
+                "bundleName": "jasmine"
+              },
+              {
+                "input": "node_modules/jasmine-core/lib/jasmine-core/jasmine-html.js",
+                "bundleName": "jasmine-html"
+              },
+              {
+                "input": "node_modules/jasmine-core/lib/jasmine-core/boot.js",
+                "bundleName": "boot"
+              }
+            ],
+            "optimization": false,
+            "sourceMap": true,
+            "aot": false
           }
         },
         "serve": {
           "builder": "@angular/build:dev-server",
           "options": {
-            "buildTarget": "ng-mocks-sandbox:build"
-          }
-        },
-        "test": {
-          "builder": "@angular/build:karma",
-          "options": {
-            "main": "src/test.ts",
-            "polyfills": ["core-js/proposals/reflect-metadata", "zone.js", "zone.js/testing"],
-            "tsConfig": "tsconfig.spec.json",
-            "karmaConfig": "karma.conf.js"
+            "buildTarget": "ng-mocks-sandbox:build",
+            "hmr": false,
+            "prebundle": false,
+            "allowedHosts": [
+              ".local.webcontainer.io",
+              ".local-corp.webcontainer.io",
+              ".local-credentialless.webcontainer.io",
+              ".stackblitz.io",
+              ".csb.app",
+              ".csb.dev"
+            ]
           }
         }
       }
