@@ -74,9 +74,11 @@ docker compose run --rm core npm run ts:check
 or
 [open in StackBlitz](https://stackblitz.com/github/help-me-mom/ng-mocks-sandbox?file=src/test.spec.ts).
 
-Both services run `ng serve` through `npm start`. The preview shows the
-Jasmine results and reruns the specs on file changes. Full page reloads
-give each run a fresh TestBed and Jasmine environment.
+The preview shows the Jasmine results and reloads the page after each
+edit. Each run starts with a fresh TestBed and Jasmine environment.
+The `stackblitz` and `codesandbox` configurations in `angular.json` each
+allow only their own preview domains in addition to the local hosts
+Angular accepts by default. Plain `npm start` keeps the local defaults.
 
 - CodeSandbox uses `.devcontainer/devcontainer.json` and
   `.codesandbox/tasks.json` on port 4200.
