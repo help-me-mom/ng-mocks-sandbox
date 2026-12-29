@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-docker compose run --rm core npm ci --no-audit --omit=optional
+docker compose run --rm core npm ci --no-audit
 docker compose run --rm core sh -eu -c '
   if [ -d "$HOME/.cache/puppeteer" ]; then
     find "$HOME/.cache/puppeteer" -type f -name "*.zip" | while IFS= read -r zip; do
