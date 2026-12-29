@@ -7,8 +7,9 @@ package. Do not treat it as the ng-mocks library source tree.
 
 - `master`: minimal public playground; `src/e2e.ts` imports only
   `src/test.spec.ts`.
-- `tests`: merges `master`, then adds copied upstream examples/tests and a
-  generated `src/e2e.ts` import list.
+- `tests`: merges `master` and copies only upstream `examples/`. The generated
+  `src/e2e.ts` imports `src/test.spec.ts` first, then all example specs.
+  Keep the library's `tests/` tree out of the sandbox.
 - There is no submodule, workspace dependency, symlink, or automatic runtime
   inheritance from `help-me-mom/ng-mocks`.
 - The exact `ng-mocks` dependency in `package.json` is the source of truth.

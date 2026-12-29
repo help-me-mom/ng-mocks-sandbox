@@ -32,7 +32,7 @@ trap 'rm -rf "$TMP_DIR"' EXIT
 ARCHIVE_PATH="$TMP_DIR/ng-mocks.tar.gz"
 
 curl --fail --silent --show-error --location "$ARCHIVE_URL" --output "$ARCHIVE_PATH"
-tar -xzf "$ARCHIVE_PATH" -C "$TMP_DIR"
+tar -xzf "$ARCHIVE_PATH" -C "$TMP_DIR" --wildcards 'ng-mocks-*/examples/*'
 
 EXTRACTED_ROOT="$(find "$TMP_DIR" -mindepth 1 -maxdepth 1 -type d -name 'ng-mocks-*' | head -n1)"
 
@@ -41,14 +41,13 @@ if [ -z "$EXTRACTED_ROOT" ]; then
   exit 1
 fi
 
-if [ ! -d "$EXTRACTED_ROOT/tests" ] || [ ! -d "$EXTRACTED_ROOT/examples" ]; then
-  echo "Archive for $TAG does not contain tests/examples" >&2
+if [ ! -d "$EXTRACTED_ROOT/examples" ]; then
+  echo "Archive for $TAG does not contain examples" >&2
   exit 1
 fi
 
-rm -rf "$ROOT_DIR/src/tests" "$ROOT_DIR/src/examples"
+rm -rf "$ROOT_DIR/src/examples"
 mkdir -p "$ROOT_DIR/src"
-mv "$EXTRACTED_ROOT/tests" "$ROOT_DIR/src/tests"
 mv "$EXTRACTED_ROOT/examples" "$ROOT_DIR/src/examples"
 
-echo "Synced src/tests and src/examples from https://github.com/$REPO_SLUG @ $TAG"
+echo "Synced src/examples from https://github.com/$REPO_SLUG @ $TAG"

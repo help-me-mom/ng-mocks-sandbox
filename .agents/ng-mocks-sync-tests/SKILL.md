@@ -1,14 +1,15 @@
 ---
 name: ng-mocks-sync-tests
-description: Use when refreshing the tests branch from the ng-mocks tag pinned in package.json, including batched compatibility cleanup, e2e regeneration, validation, and optional release handoff.
+description: Use when refreshing examples on the tests branch from the ng-mocks tag pinned in package.json, including batched compatibility cleanup, e2e regeneration, validation, and optional release handoff.
 ---
 
-# Sync ng-mocks tests into the sandbox
+# Sync ng-mocks examples into the sandbox
 
 Use this workflow for an update destined for `tests`. Work on a release branch
 based on `tests`; do not run the destructive import on `master`. The workflow
-replaces `src/tests` and `src/examples` with the sources from the upstream tag
-matching the exact `ng-mocks` version in `package.json`.
+replaces only `src/examples` from the upstream tag matching the exact
+`ng-mocks` version in `package.json`. Keep the sandbox's `src/test.spec.ts`
+and leave the library's `tests/` tree upstream.
 
 ## Safety rules
 
@@ -65,7 +66,7 @@ matching the exact `ng-mocks` version in `package.json`.
 5. Build the cleanup queue locally:
 
    ```sh
-   git status --short -- src/tests src/examples src/e2e.ts
+   git status --short -- src/examples src/e2e.ts
    ```
 
 6. Review complete diffs in logical batches with `git diff -- <files>`:
@@ -98,7 +99,7 @@ matching the exact `ng-mocks` version in `package.json`.
    also inspect changed Jasmine labels:
 
    ```sh
-   git diff --cached -U0 -- src/tests src/examples \
+   git diff --cached -U0 -- src/examples \
      | rg "^[+-].*\\b(describe|it)\\("
    ```
 
@@ -107,8 +108,9 @@ matching the exact `ng-mocks` version in `package.json`.
    test, or is confirmed to abort this sandbox's suite. Do not discard a real
    upstream rename merely because the same short label exists elsewhere.
 
-8. Confirm `src/e2e.ts` imports every synced `*.spec.ts` exactly once, including
-   new files. Then set up once, format all staged files together, review and
+8. Confirm `src/tests` is absent and `src/e2e.ts` imports only `./test.spec`
+   followed by every example spec exactly once, including new files.
+   Then set up once, format all staged files together, review and
    stage any formatter delta, and run the static checks together:
 
    ```sh
@@ -129,8 +131,8 @@ matching the exact `ng-mocks` version in `package.json`.
    relevant checks once.
 
 `test.sh` forwards arguments to `ng test`; it has no special `coverage`
-argument. On `tests`, `src/e2e.ts` imports the full suite, so `--include` may
-still execute every imported spec and should not be treated as a speedup.
+argument. On `tests`, `src/e2e.ts` imports the default spec and
+all examples, so `--include` may still execute every imported spec.
 CircleCI's `WITH_COVERAGE=1` environment variable selects the JUnit
 reporter in this repository; despite the historical name, it does not enable
 Karma code coverage.

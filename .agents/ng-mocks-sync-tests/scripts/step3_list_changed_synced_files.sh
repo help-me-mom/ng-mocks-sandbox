@@ -7,7 +7,7 @@ ROOT_DIR=$(CDPATH= cd -- "$SCRIPT_DIR/../../.." && pwd)
 cd "$ROOT_DIR"
 
 CHANGED_FILES=$(
-  git status --porcelain=v1 --untracked-files=all -- src/tests src/examples \
+  git status --porcelain=v1 --untracked-files=all -- src/examples \
     | awk '
         {
           xy = substr($0, 1, 2)
