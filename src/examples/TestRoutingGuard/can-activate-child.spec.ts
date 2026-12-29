@@ -41,7 +41,9 @@ const canActivateChildGuard: CanActivateChildFn = (route, state) => {
 
 // Another guard like in a real world example.
 // The guard should be removed from testing to avoid side effects on the route.
-const sideEffectGuard: CanActivateChildFn = () => false;
+const sideEffectGuard: CanActivateChildFn = () => {
+  throw new Error('An excluded guard must not run');
+};
 
 // A simple component pretending a login form.
 // It will be replaced with a mock copy.
@@ -102,7 +104,7 @@ describe('TestRoutingGuard:canActivateChild', () => {
   // The module with routes and the guard should be specified
   // as the second parameter of MockBuilder.
   // Then `NG_MOCKS_GUARDS` should be excluded to remove all guards,
-  // and `canActivateGuard` should be kept to let you test it.
+  // and `canActivateChildGuard` should be kept to let you test it.
   beforeEach(() => {
     return MockBuilder(
       [
