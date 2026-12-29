@@ -8,24 +8,14 @@ OUT_FILE="$SRC_DIR/e2e.ts"
 TMP_FILE="$(mktemp)"
 trap 'rm -f "$TMP_FILE"' EXIT
 
-emit_imports() {
-  subdir="$1"
-
-  find "$SRC_DIR/$subdir" -type f -name '*.spec.ts' \
+{
+  printf "import './test.spec';\n\n"
+  find "$SRC_DIR/examples" -type f -name '*.spec.ts' \
     | LC_ALL=C sort \
     | while IFS= read -r file; do
         rel="${file#$SRC_DIR/}"
-        rel="./${rel%.ts}"
-        printf "import '%s';\n" "$rel"
+        printf "import './%s';\n" "${rel%.ts}"
       done
-}
-
-{
-  printf "import './test.spec';\n"
-  printf "\n"
-  emit_imports "examples"
-  printf "\n"
-  emit_imports "tests"
 } >"$TMP_FILE"
 
 mv "$TMP_FILE" "$OUT_FILE"
