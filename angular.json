@@ -31,8 +31,12 @@
                 "bundleName": "jasmine-html"
               },
               {
-                "input": "node_modules/jasmine-core/lib/jasmine-core/boot.js",
-                "bundleName": "boot"
+                "input": "node_modules/jasmine-core/lib/jasmine-core/boot0.js",
+                "bundleName": "boot0"
+              },
+              {
+                "input": "node_modules/jasmine-core/lib/jasmine-core/boot1.js",
+                "bundleName": "boot1"
               }
             ],
             "optimization": false,
